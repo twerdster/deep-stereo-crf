@@ -32,9 +32,9 @@ repository's `main` branch. A local checkout uses its local copy.
 ## What the comparison measures
 
 The default 56 × 28 synthetic pair has a background at 2 px disparity, a
-rectangle at 8 px, and 1,410 visible reference pixels. Independent RGB noise makes the local estimates ambiguous. The spatial
-and appearance-aware modes use the same Gaussian weights and spatial
-bandwidths. The appearance-aware mode also puts greater weight on pixels with
+rectangle at 8 px, and 1,410 visible reference pixels. Independent RGB noise
+makes the local estimates ambiguous. The spatial and appearance-aware modes
+use the same Gaussian weights and spatial bandwidths. The appearance-aware mode also puts greater weight on pixels with
 similar left-view colors in the wider kernel.
 
 | Default run | Mean absolute disparity error | Bad-1 |
@@ -51,8 +51,9 @@ in the right view. [Exact scores and settings](example/metrics.json)
 ## Relationship to the paper
 
 The example applies the paper’s forward mean-field update to the synthetic
-pair. It normalizes Gaussian affinities symmetrically and uses the fixed
-initial disparity compatibility from Section 4.3. Its unary term uses 3 × 3 RGB patch differences.
+pair. It scales each Gaussian kernel by its mean degree to preserve symmetry
+and uses the fixed initial disparity compatibility from Section 4.3. Its
+unary term uses 3 × 3 RGB patch differences.
 The paper trains MC-CNN matching costs and CRF parameters and uses accelerated
 filtering. Here the weights and bandwidths are fixed and every pixel pair is
 evaluated explicitly, so memory grows quadratically with pixel count. The
