@@ -31,8 +31,8 @@ repository's `main` branch. A local checkout uses its local copy.
 
 ## What the comparison measures
 
-The default 56 × 28 pair has a background at 2 px disparity and a rectangle at
-8 px. Independent RGB noise makes the local estimates ambiguous. The spatial
+The default 56 × 28 synthetic pair has a background at 2 px disparity, a
+rectangle at 8 px, and 1,410 visible reference pixels. Independent RGB noise makes the local estimates ambiguous. The spatial
 and appearance-aware modes use the same Gaussian weights and spatial
 bandwidths. The appearance-aware mode also puts greater weight on pixels with
 similar left-view colors in the wider kernel.
@@ -43,16 +43,16 @@ similar left-view colors in the wider kernel.
 | Spatial CRF, 5 updates | 1.99 px | 36.81% |
 | Appearance-aware CRF, 5 updates | 1.33 px | 27.80% |
 
-Both metrics use the same 1,410 visible reference pixels. Bad-1 is the share
+Both metrics use the same visibility mask. Bad-1 is the share
 with absolute disparity error greater than 1 px. The reference marks the 158
 pixels excluded because their left-view surfaces are occluded or out of frame
 in the right view. [Exact scores and settings](example/metrics.json)
 
 ## Relationship to the paper
 
-The example implements the forward mean-field recurrence with a symmetric,
-normalized Gaussian kernel and the fixed initial disparity compatibility
-described in Section 4.3. Its unary term uses 3 × 3 RGB patch differences.
+The example applies the paper’s forward mean-field update to the synthetic
+pair. It normalizes Gaussian affinities symmetrically and uses the fixed
+initial disparity compatibility from Section 4.3. Its unary term uses 3 × 3 RGB patch differences.
 The paper trains MC-CNN matching costs and CRF parameters and uses accelerated
 filtering. Here the weights and bandwidths are fixed and every pixel pair is
 evaluated explicitly, so memory grows quadratically with pixel count. The
