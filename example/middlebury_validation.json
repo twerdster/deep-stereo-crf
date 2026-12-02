@@ -1,0 +1,779 @@
+{
+  "source": "https://vision.middlebury.edu/stereo/code/code/imagedirs.zip",
+  "archive_sha256": "db74880748bc07907fe870d1b8ff9f6e0aebf15648733477553a6adcadd364e2",
+  "baseline_commit": "6a9950d",
+  "crf_baseline": {
+    "appearance_weight": 2.7,
+    "appearance_sigma": 5.0,
+    "color_sigma": 0.17,
+    "spatial_weight": 0.6,
+    "spatial_sigma": 1.8
+  },
+  "crf_calibrated": {
+    "appearance_weight": 12.0,
+    "appearance_sigma": 12.0,
+    "color_sigma": 0.12,
+    "spatial_weight": 0.6,
+    "spatial_sigma": 1.8
+  },
+  "center_fractions": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "halo": 8,
+  "score_shape": [
+    24,
+    36
+  ],
+  "nonocc_definition": "Approximate ground-truth visibility. Forward map x-d to nearest integer column; accept pixels at most 0.5 px behind the front disparity. Use the official scene margin and exclude unknown/out-of-frame points.",
+  "datasets": {
+    "Tsukuba": {
+      "files": {
+        "left": "scene1.row3.col3.ppm",
+        "right": "scene1.row3.col4.ppm",
+        "truth": "truedisp.row3.col3.pgm",
+        "scale": 16,
+        "max_disparity": 15,
+        "ignore_border": 18
+      },
+      "shape": [
+        288,
+        384
+      ],
+      "tiles": [
+        {
+          "x": 59,
+          "y": 46,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 846,
+                "abs_sum": 264.0,
+                "bad1": 9,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 270.0,
+                "bad1": 9,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 846,
+                "abs_sum": 152.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 152.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 174,
+          "y": 46,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 856,
+                "abs_sum": 251.0,
+                "bad1": 3,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 254.0,
+                "bad1": 3,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 856,
+                "abs_sum": 59.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 59.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 289,
+          "y": 46,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 89.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 89.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 0.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 0.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 59,
+          "y": 132,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 81.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 81.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 10.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 10.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 174,
+          "y": 132,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 735,
+                "abs_sum": 326.0,
+                "bad1": 71,
+                "bad3": 23
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 890.0,
+                "bad1": 193,
+                "bad3": 101
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 735,
+                "abs_sum": 190.0,
+                "bad1": 35,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 433.0,
+                "bad1": 115,
+                "bad3": 19
+              }
+            }
+          }
+        },
+        {
+          "x": 289,
+          "y": 132,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 796,
+                "abs_sum": 483.0,
+                "bad1": 95,
+                "bad3": 55
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 799.0,
+                "bad1": 158,
+                "bad3": 105
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 796,
+                "abs_sum": 398.0,
+                "bad1": 66,
+                "bad3": 50
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 420.0,
+                "bad1": 67,
+                "bad3": 50
+              }
+            }
+          }
+        },
+        {
+          "x": 59,
+          "y": 218,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 835,
+                "abs_sum": 375.0,
+                "bad1": 44,
+                "bad3": 6
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 419.0,
+                "bad1": 49,
+                "bad3": 11
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 835,
+                "abs_sum": 268.0,
+                "bad1": 3,
+                "bad3": 3
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 280.0,
+                "bad1": 3,
+                "bad3": 3
+              }
+            }
+          }
+        },
+        {
+          "x": 174,
+          "y": 218,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 305.0,
+                "bad1": 86,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 305.0,
+                "bad1": 86,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 662.0,
+                "bad1": 148,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 662.0,
+                "bad1": 148,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 289,
+          "y": 218,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 831,
+                "abs_sum": 284.0,
+                "bad1": 14,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 319.0,
+                "bad1": 16,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 831,
+                "abs_sum": 431.0,
+                "bad1": 102,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 461.0,
+                "bad1": 102,
+                "bad3": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Venus": {
+      "files": {
+        "left": "im2.ppm",
+        "right": "im6.ppm",
+        "truth": "disp2.pgm",
+        "scale": 8,
+        "max_disparity": 19,
+        "ignore_border": 10
+      },
+      "shape": [
+        383,
+        434
+      ],
+      "tiles": [
+        {
+          "x": 69,
+          "y": 65,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 113.625,
+                "bad1": 2,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 113.625,
+                "bad1": 2,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 92.625,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 92.625,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 199,
+          "y": 65,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 342.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 342.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 343.5,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 343.5,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 329,
+          "y": 65,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 1769.375,
+                "bad1": 581,
+                "bad3": 208
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 1769.375,
+                "bad1": 581,
+                "bad3": 208
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 641.125,
+                "bad1": 247,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 641.125,
+                "bad1": 247,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 69,
+          "y": 180,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 649.0,
+                "bad1": 209,
+                "bad3": 17
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 649.0,
+                "bad1": 209,
+                "bad3": 17
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 344.0,
+                "bad1": 6,
+                "bad3": 6
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 344.0,
+                "bad1": 6,
+                "bad3": 6
+              }
+            }
+          }
+        },
+        {
+          "x": 199,
+          "y": 180,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 378.0,
+                "bad1": 2,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 378.0,
+                "bad1": 2,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 317.0,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 317.0,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 329,
+          "y": 180,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 818,
+                "abs_sum": 805.5,
+                "bad1": 111,
+                "bad3": 108
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 1058.125,
+                "bad1": 157,
+                "bad3": 154
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 818,
+                "abs_sum": 710.0,
+                "bad1": 108,
+                "bad3": 108
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 957.625,
+                "bad1": 154,
+                "bad3": 154
+              }
+            }
+          }
+        },
+        {
+          "x": 69,
+          "y": 294,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 371.5,
+                "bad1": 90,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 371.5,
+                "bad1": 90,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 392.75,
+                "bad1": 49,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 392.75,
+                "bad1": 49,
+                "bad3": 0
+              }
+            }
+          }
+        },
+        {
+          "x": 199,
+          "y": 294,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 576.625,
+                "bad1": 58,
+                "bad3": 27
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 576.625,
+                "bad1": 58,
+                "bad3": 27
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 557.625,
+                "bad1": 3,
+                "bad3": 3
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 557.625,
+                "bad1": 3,
+                "bad3": 3
+              }
+            }
+          }
+        },
+        {
+          "x": 329,
+          "y": 294,
+          "matches": {
+            "baseline": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 383.875,
+                "bad1": 10,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 383.875,
+                "bad1": 10,
+                "bad3": 0
+              }
+            },
+            "calibrated_crf": {
+              "nonocc_proxy": {
+                "pixels": 864,
+                "abs_sum": 342.625,
+                "bad1": 0,
+                "bad3": 0
+              },
+              "all_known": {
+                "pixels": 864,
+                "abs_sum": 342.625,
+                "bad1": 0,
+                "bad3": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "summary": {
+    "Tsukuba": {
+      "baseline": {
+        "nonocc_proxy": {
+          "pixels": 7491,
+          "mae_pixels": 0.32812708583633693,
+          "bad1_percent": 4.298491523161126,
+          "bad3_percent": 1.1213456147376852
+        },
+        "all_known": {
+          "pixels": 7776,
+          "mae_pixels": 0.44058641975308643,
+          "bad1_percent": 6.610082304526749,
+          "bad3_percent": 2.7906378600823047
+        }
+      },
+      "calibrated_crf": {
+        "nonocc_proxy": {
+          "pixels": 7491,
+          "mae_pixels": 0.289680950473902,
+          "bad1_percent": 4.725670804965959,
+          "bad3_percent": 0.7075156854892538
+        },
+        "all_known": {
+          "pixels": 7776,
+          "mae_pixels": 0.3185442386831276,
+          "bad1_percent": 5.594135802469136,
+          "bad3_percent": 0.9259259259259259
+        }
+      }
+    },
+    "Venus": {
+      "baseline": {
+        "nonocc_proxy": {
+          "pixels": 7730,
+          "mae_pixels": 0.6972186287192755,
+          "bad1_percent": 13.751617076326003,
+          "bad3_percent": 4.657179818887451
+        },
+        "all_known": {
+          "pixels": 7776,
+          "mae_pixels": 0.7255819187242798,
+          "bad1_percent": 14.261831275720164,
+          "bad3_percent": 5.22119341563786
+        }
+      },
+      "calibrated_crf": {
+        "nonocc_proxy": {
+          "pixels": 7730,
+          "mae_pixels": 0.4839909443725744,
+          "bad1_percent": 5.342820181112549,
+          "bad3_percent": 1.5135834411384217
+        },
+        "all_known": {
+          "pixels": 7776,
+          "mae_pixels": 0.5129726080246914,
+          "bad1_percent": 5.902777777777778,
+          "bad3_percent": 2.09619341563786
+        }
+      }
+    }
+  },
+  "iterations": 5,
+  "unary": {
+    "cost": "mean absolute RGB difference",
+    "radius": 1,
+    "temperature": 0.025,
+    "rgb_scale_divisor": 255
+  },
+  "crop_definition": "Score a 24-by-36 rectangle centered at each pair of fractions of image height and width, rounded to the nearest pixel. Inference sees 8 pixels of context on each side and max_disparity additional context on the left.",
+  "metric_definition": "Absolute disparity errors are measured in native pixels. Bad-1 and Bad-3 use strict thresholds. Summaries pool counts and absolute error sums within a scene.",
+  "scope": "Untuned comparison on deterministic interior crops of the Tsukuba and Venus image pairs. Calibration used synthetic scenes only. The visibility mask is a proxy derived from ground truth.",
+  "protocol_reference": "https://vision.middlebury.edu/stereo/tr-2001-81.pdf",
+  "pooled_summary": {
+    "baseline": {
+      "nonocc_proxy": {
+        "pixels": 15221,
+        "mae_pixels": 0.5155705932593128,
+        "bad1_percent": 9.099270744366336,
+        "bad3_percent": 2.917022534656067
+      },
+      "all_known": {
+        "pixels": 15552,
+        "mae_pixels": 0.5830841692386831,
+        "bad1_percent": 10.435956790123457,
+        "bad3_percent": 4.005915637860082
+      }
+    },
+    "calibrated_crf": {
+      "nonocc_proxy": {
+        "pixels": 15221,
+        "mae_pixels": 0.38836147427895673,
+        "bad1_percent": 5.039090729912621,
+        "bad3_percent": 1.116877997503449
+      },
+      "all_known": {
+        "pixels": 15552,
+        "mae_pixels": 0.41575842335390945,
+        "bad1_percent": 5.7484567901234565,
+        "bad3_percent": 1.511059670781893
+      }
+    }
+  }
+}

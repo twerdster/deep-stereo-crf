@@ -222,6 +222,8 @@ def errors(prediction, truth, visible):
         "mean_absolute_error_pixels": float(absolute_error.mean()),
         "bad_1_percent": float(100 * (absolute_error > 1).mean()),
         "bad_1_pixels": int((absolute_error > 1).sum()),
+        "bad_3_percent": float(100 * (absolute_error > 3).mean()),
+        "bad_3_pixels": int((absolute_error > 3).sum()),
     }
 
 
@@ -242,7 +244,8 @@ def write_report(outdir, report):
     )
     rows = "\n".join(
         f"<tr><th scope=\"row\">{label}</th><td>{report['metrics'][key]['mean_absolute_error_pixels']:.2f}"
-        f"</td><td>{report['metrics'][key]['bad_1_percent']:.1f}%</td></tr>"
+        f"</td><td>{report['metrics'][key]['bad_1_percent']:.1f}%"
+        f"</td><td>{report['metrics'][key]['bad_3_percent']:.1f}%</td></tr>"
         for key, label in PANELS[3:]
     )
     width, height = report["image_size"]
@@ -261,16 +264,16 @@ th,td { padding: .5rem 1rem .5rem 0; text-align: left; border-bottom: 1px solid 
 <title>Dense CRF stereo example</title><style>{style}</style></head><body>
 <main><h1>Dense CRF refinement on a synthetic stereo pair</h1>
 <p>Local RGB patch costs propose candidate disparities. Mean-field updates then combine
-those costs with evidence from pixels elsewhere in the left image.</p>
+those costs with evidence from pixels elsewhere in the left image. Preset: {report["preset"]}.</p>
 <div class="grid">{panels}</div>
 <p>Disparity maps share a scale from 0 px (dark blue) to {report["maximum_disparity"]} px
 (yellow). Gray in the reference map marks pixels hidden or outside the right view.</p>
 <h2>Error on the generated pair</h2>
 <p>Scores use {report["visible_pixels"]} visible pixels from the {width} × {height}
-pair. Bad-1 is the share with absolute disparity error greater than one pixel.
+pair. Bad-1 and Bad-3 are the shares with absolute disparity error greater than one pixel and three pixels, respectively.
 The two CRF runs use the same spatial bandwidths and weights. The appearance-aware run also weights the wider kernel by RGB similarity.</p>
 <table><thead><tr><th scope="col">Method</th><th scope="col">Mean absolute error
-(px)</th><th scope="col">Bad-1</th></tr></thead><tbody>{rows}</tbody></table>
+(px)</th><th scope="col">Bad-1</th><th scope="col">Bad-3</th></tr></thead><tbody>{rows}</tbody></table>
 <p>This teaching example uses fixed CRF parameters and classical RGB patch costs.
 The <a href="https://arxiv.org/abs/1612.01725">paper</a> uses trained matching costs and
 evaluates on different datasets. <a href="metrics.json">Metrics and settings</a>.</p>
@@ -279,24 +282,44 @@ evaluates on different datasets. <a href="metrics.json">Metrics and settings</a>
     (outdir / "index.html").write_text(html, encoding="utf-8")
 
 
-def run_demo(outdir, *, seed=42, noise=0.065, iterations=5, appearance_weight=2.7, spatial_weight=0.6, color_sigma=0.17):
+# Both presets use the same 3 × 3 data term and mean-field recurrence.
+_USE_PRESET = object()
+CRF_PRESETS = {
+    "baseline": {"appearance_weight": 2.7, "appearance_sigma": 5.0, "color_sigma": 0.17},
+    "calibrated": {"appearance_weight": 12.0, "appearance_sigma": 12.0, "color_sigma": 0.12},
+}
+
+
+def run_demo(
+    outdir,
+    *,
+    seed=42,
+    noise=0.065,
+    iterations=5,
+    preset="baseline",
+    appearance_weight=None,
+    spatial_weight=0.6,
+    appearance_sigma=None,
+    color_sigma=_USE_PRESET,
+):
+    if preset not in CRF_PRESETS:
+        raise ValueError(f"Unknown CRF preset: {preset}")
+    settings = dict(CRF_PRESETS[preset], iterations=iterations, spatial_weight=spatial_weight, spatial_sigma=1.8)
+    if appearance_weight is not None:
+        settings["appearance_weight"] = appearance_weight
+    if appearance_sigma is not None:
+        settings["appearance_sigma"] = appearance_sigma
+    if color_sigma is not _USE_PRESET:
+        settings["color_sigma"] = color_sigma
     outdir = Path(outdir)
     maximum_disparity = 10
     left, right, truth, visible = stereo_example(seed, noise)
     unary = matching_cost(left, right, maximum_disparity)
     local = unary.argmin(axis=-1)
     iterations_to_save = sorted({i for i in (0, 1, 3, 5, iterations) if i <= iterations})
-    settings = {
-        "iterations": iterations,
-        "appearance_weight": appearance_weight,
-        "spatial_weight": spatial_weight,
-        "appearance_sigma": 5.0,
-        "color_sigma": color_sigma,
-        "spatial_sigma": 1.8,
-    }
     stages = {}
     final_predictions = {}
-    for mode, sigma in (("spatial", None), ("bilateral", color_sigma)):
+    for mode, sigma in (("spatial", None), ("bilateral", settings["color_sigma"])):
         steps = refinement_steps(unary, left, **{**settings, "color_sigma": sigma})
         stages[mode] = []
         for iteration, probabilities in enumerate(steps):
@@ -309,6 +332,7 @@ def run_demo(outdir, *, seed=42, noise=0.065, iterations=5, appearance_weight=2.
                 })
         final_predictions[mode] = prediction
     report = {
+        "preset": preset,
         "seed": seed,
         "rgb_noise_standard_deviation": noise,
         "image_size": [int(left.shape[1]), int(left.shape[0])],
@@ -333,6 +357,7 @@ def run_demo(outdir, *, seed=42, noise=0.065, iterations=5, appearance_weight=2.
         write_png(outdir / f"{key}.png", np.repeat(np.repeat(rgb, 6, axis=0), 6, axis=1))
     (outdir / "metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     comparison = {
+        "preset": preset,
         "width": report["image_size"][0],
         "height": report["image_size"][1],
         "maximum_disparity": maximum_disparity,
@@ -353,9 +378,13 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--noise", type=float, default=0.065, help="Independent RGB noise standard deviation.")
     parser.add_argument("--iterations", type=int, default=5)
-    parser.add_argument("--appearance-weight", type=float, default=2.7)
+    parser.add_argument("--preset", choices=tuple(CRF_PRESETS), default="calibrated",
+                        help="CRF parameters for the synthetic example. Default: calibrated.")
+    parser.add_argument("--appearance-weight", type=float, help="Override the preset’s appearance kernel weight.")
     parser.add_argument("--spatial-weight", type=float, default=0.6)
-    parser.add_argument("--color-sigma", type=float, default=0.17, help="RGB distance bandwidth in the range [0, 1].")
+    parser.add_argument("--appearance-sigma", type=float, help="Override the preset’s appearance bandwidth in pixels.")
+    parser.add_argument("--color-sigma", type=float, default=_USE_PRESET,
+                        help="Override the preset’s bandwidth for RGB values scaled to [0, 1].")
     args = parser.parse_args()
     if args.seed < 0 or not np.isfinite(args.noise) or args.noise < 0:
         parser.error("Seed and noise must be nonnegative, and noise must be finite.")
@@ -365,7 +394,9 @@ def main():
             seed=args.seed,
             noise=args.noise,
             iterations=args.iterations,
+            preset=args.preset,
             appearance_weight=args.appearance_weight,
+            appearance_sigma=args.appearance_sigma,
             spatial_weight=args.spatial_weight,
             color_sigma=args.color_sigma,
         )

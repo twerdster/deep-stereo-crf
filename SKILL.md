@@ -2,6 +2,14 @@
 
 Read [SUMMARY.md](SUMMARY.md) and the [paper](https://arxiv.org/html/1612.01725)
 before changing the algorithm or describing its relationship to the research.
+Keep the original mean-field recurrence and its scalar-reference test in sync.
+The CLI selects the calibrated preset. Use `--preset baseline` to reproduce the
+earlier settings and `python3 calibrate_presets.py --out calibration.json` to
+rerun the synthetic calibration. Hold-out cases are for evaluation after
+selection. Estimate errors on the same visibility mask in both presets.
+To rerun the external check, provide the official Middlebury archive to
+`evaluate_middlebury.py`. Store the metric report with attribution. The
+datasets stay at their source.
 
 1. Run `python3 -m pip install -r requirements.txt`.
 2. Run `python3 -m unittest -v`.

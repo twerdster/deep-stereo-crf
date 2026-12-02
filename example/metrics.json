@@ -1,4 +1,5 @@
 {
+  "preset": "calibrated",
   "seed": 42,
   "rgb_noise_standard_deviation": 0.065,
   "image_size": [
@@ -9,11 +10,11 @@
   "visible_pixels": 1410,
   "occluded_or_out_of_view_pixels": 158,
   "crf": {
+    "appearance_weight": 12.0,
+    "appearance_sigma": 12.0,
+    "color_sigma": 0.12,
     "iterations": 5,
-    "appearance_weight": 2.7,
     "spatial_weight": 0.6,
-    "appearance_sigma": 5.0,
-    "color_sigma": 0.17,
     "spatial_sigma": 1.8
   },
   "patch_size_pixels": 3,
@@ -22,17 +23,23 @@
     "local": {
       "mean_absolute_error_pixels": 2.2106382978723405,
       "bad_1_percent": 40.21276595744681,
-      "bad_1_pixels": 567
+      "bad_1_pixels": 567,
+      "bad_3_percent": 28.794326241134755,
+      "bad_3_pixels": 406
     },
     "spatial": {
-      "mean_absolute_error_pixels": 1.9921985815602836,
-      "bad_1_percent": 36.80851063829787,
-      "bad_1_pixels": 519
+      "mean_absolute_error_pixels": 2.3340425531914892,
+      "bad_1_percent": 46.38297872340426,
+      "bad_1_pixels": 654,
+      "bad_3_percent": 36.95035460992908,
+      "bad_3_pixels": 521
     },
     "bilateral": {
-      "mean_absolute_error_pixels": 1.327659574468085,
-      "bad_1_percent": 27.801418439716315,
-      "bad_1_pixels": 392
+      "mean_absolute_error_pixels": 0.8574468085106383,
+      "bad_1_percent": 25.248226950354606,
+      "bad_1_pixels": 356,
+      "bad_3_percent": 8.085106382978724,
+      "bad_3_pixels": 114
     }
   }
 }

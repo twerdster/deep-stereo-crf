@@ -90,6 +90,21 @@ class StereoExampleTests(unittest.TestCase):
         for probabilities in steps:
             np.testing.assert_array_equal(probabilities.argmax(axis=-1), unary.argmin(axis=-1))
 
+    def test_demo_presets_and_color_override(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)
+            baseline = run_demo(path / "baseline")
+            calibrated = run_demo(path / "calibrated", preset="calibrated")
+            color_off = run_demo(path / "color-off", preset="calibrated", color_sigma=None)
+            self.assertEqual(baseline["metrics"]["local"], calibrated["metrics"]["local"])
+            browser_data = json.loads((path / "calibrated" / "comparison.json").read_text())
+            self.assertEqual(browser_data["preset"], "calibrated")
+            self.assertEqual(baseline["metrics"]["bilateral"]["bad_1_pixels"], 392)
+            self.assertEqual(calibrated["visible_pixels"], baseline["visible_pixels"])
+            self.assertLess(calibrated["metrics"]["bilateral"]["bad_3_pixels"],
+                            baseline["metrics"]["bilateral"]["bad_3_pixels"])
+            self.assertEqual(color_off["metrics"]["bilateral"], color_off["metrics"]["spatial"])
+
     def test_export(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary)
@@ -107,6 +122,7 @@ class StereoExampleTests(unittest.TestCase):
                     disparity = np.array(item["disparity"]).reshape(shape)
                     error = np.abs(disparity[mask] - truth[mask])
                     self.assertEqual(item["metrics"]["bad_1_pixels"], int((error > 1).sum()))
+                    self.assertEqual(item["metrics"]["bad_3_pixels"], int((error > 3).sum()))
                     self.assertAlmostEqual(item["metrics"]["mean_absolute_error_pixels"], float(error.mean()))
             initial_disparities = [steps[0]["disparity"] for steps in comparison["stages"].values()]
             self.assertEqual(*initial_disparities)

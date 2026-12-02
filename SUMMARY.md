@@ -1,29 +1,30 @@
 # Status
 
-This repository contains a new CPU example supporting the Slossberg, Wetzler,
-and Kimmel paper *Deep Stereo Matching with Dense CRF Priors*. It demonstrates
-the forward refinement step on one generated stereo scene. Paper results are
-maintained separately on the project page.
+This NumPy example supports *Deep Stereo Matching with Dense CRF Priors* by
+Ron Slossberg, Aaron Wetzler, and Ron Kimmel. It generates a rectified stereo
+pair and applies the paper's forward mean-field update with fixed initial
+disparity compatibility from Eq. 9. The project page gives the paper's own
+validation results separately.
 
-`stereo_crf.py` renders a 56 × 28 RGB stereo pair, constructs a 3 × 3
-mean-absolute-difference cost volume, and compares local estimates with
-spatial and appearance-aware dense CRF estimates. The kernels use global
-mean-degree scaling and the fixed initial label compatibility from Eq. 9.
-Mean-field iterations use current marginal probabilities and zero self-edges.
-Spatial and appearance-aware runs differ in the RGB term of the wider kernel.
-The synthetic scoring mask excludes 158 occluded or out-of-view pixels.
+Both presets use 3 × 3 RGB mean-absolute-difference patch costs with temperature
+0.025 and five updates by default. Kernels are scaled by global mean degree,
+exclude self-edges, and evaluate every pixel pair. The spatial-only experiment
+switches off the color term in the wider kernel. The baseline remains the
+default for the Python entry point `run_demo`. The CLI, notebook and website
+example use the calibrated appearance kernel. Explicit options can override the
+preset in the CLI or Python.
 
-The default outputs are PNG panels, an HTML report, exact JSON metrics, and
-row-major arrays for the 0, 1, 3, and 5 iteration comparisons. The example's
-recorded mean absolute errors on 1,410 visible pixels are 2.2106382979 px,
-1.9921985816 px, and 1.3276595745 px for local, spatial, and appearance-aware
-estimates respectively. Bad-1 counts are 567, 519, and 392. The rendered
-comparison and full settings are in `example/`.
+The calibrated appearance weight is 12.0, its spatial bandwidth is 12.0 px and
+its RGB bandwidth is 0.12. The baseline uses 2.7, 5.0 px and 0.17. Both use a
+spatial-only kernel with weight 0.6 and bandwidth 1.8 px. Selection minimized
+Bad-3 on separate synthetic calibration scenes. The exact demo and held-out
+scores and protocol are included under `example/`. Similar-colored surfaces
+are a documented limitation of the calibrated preset. An independent check
+uses 18 small crops from two Middlebury pairs and a fixed ground-truth
+visibility proxy. See `example/middlebury_validation.json` for the exact
+crop geometry, error counts and Tsukuba Bad-1 regression.
 
-Validation covers the independent scalar update, invalid disparity labels,
-explicit visibility, compatibility, zero weight behavior, six output panels,
-and JSON metric consistency. The notebook uses the same implementation as
-the CLI. Six tests passed on Python 3.14.4 with NumPy 2.3.3 and on Python
-3.12.7 with NumPy 2.0.2. The notebook ran from a clean local checkout on
-Python 3.12.7 and produced the same JSON plus an inline plot. The zero-step
-and alternate-configuration CLI runs also passed. See README for limits.
+The 56 × 28 demo scores 1,410 visible pixels and excludes 158 occluded or
+out-of-view pixels. Default exports are PNG panels, an HTML report, exact
+JSON metrics, and row-major arrays for the 0, 1, 3 and 5 iteration comparisons.
+See README for the CLI, notebook and validation commands.
